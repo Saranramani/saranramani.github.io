@@ -131,7 +131,7 @@ export default function Hero() {
               View my work <Icon name="arrow" size={18} />
             </MagneticLink>
             <MagneticLink className="btn btn-ghost btn-lg" href={profile.resume} target="_blank" rel="noopener">
-              <Icon name="download" size={18} /> Résumé
+              <Icon name="download" size={18} /> Resume
             </MagneticLink>
           </motion.div>
 
