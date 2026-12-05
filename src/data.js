@@ -4,7 +4,7 @@ export const profile = {
   name: 'Saranprabhakaran Ramani',
   shortName: 'Saran',
   role: 'Full-Stack Developer',
-  location: 'Chennai, India',
+  location: 'Erode, India',
   timezone: 'Asia/Kolkata',
   email: 'saranramani46@gmail.com',
   linkedin: 'https://linkedin.com/in/saranprabhakaran',
