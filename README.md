@@ -42,12 +42,11 @@ src/
     Sections.jsx       ← About, Work, Experience, Skills, Certifications, Contact, Footer
     Chatbot.jsx        ← mounts the chat widget
     TechIcon.jsx, Icons.jsx, ui.jsx
-chatbot-worker/        ← optional: deploys the Gemini proxy to Cloudflare
+chatbot-worker/        ← private Gemini worker for this portfolio (Cloudflare, free plan)
 packages/
-  folio-chat/          ← the standalone, reusable chatbot package (own README, build, Gemini worker, demo)
+  folio-chat/          ← the standalone, reusable chatbot package (own README, build, demo; free, plain, no AI backend)
 ```
 
 ## Chatbot
 
-Works out of the box in local mode (no API key). To enable Gemini answers, deploy the worker from `chatbot-worker/` (see its README)
-and set `VITE_CHAT_ENDPOINT` (a `.env.local` file for local runs; a repository **variable** for the deploy workflow). See `packages/folio-chat/README.md`.
+Works out of the box in local mode (no API key). To enable Gemini answers, deploy the worker from `chatbot-worker/` (see its README) and set `profile.chatEndpoint` in `src/data.js` (or `VITE_CHAT_ENDPOINT` in `.env.local`). The standalone widget is in `packages/folio-chat/README.md`.

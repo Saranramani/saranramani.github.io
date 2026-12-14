@@ -1,0 +1,2 @@
+# For `npx wrangler dev` (local testing only). Copy to .dev.vars and paste your key. Never commit it.
+GEMINI_API_KEY=paste-your-key-here

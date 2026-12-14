@@ -12,6 +12,8 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/saranprabhakaran',
   github: 'https://github.com/Saranramani',
   resume: 'resume.pdf',
+  // URL of the deployed Gemini worker (chatbot-worker/README.md). Leave '' to use the built-in free search.
+  chatEndpoint: '',
   // Short note shown on the landing page.
   intro:
     'Full-stack developer building reliable web products with React and Django: booking platforms, payments, third-party integrations and fast APIs.',
@@ -50,16 +52,16 @@ export const project = {
 
 export const assistantProject = {
   name: 'Portfolio Assistant',
-  tagline: 'AI chatbot that answers questions about this portfolio',
+  tagline: 'Gemini-powered chatbot that answers questions about this portfolio',
   description:
-    'The "Ask AI" assistant on this site. It searches the portfolio content to find the facts that match a question, then answers from them only. Packaged as a reusable, dependency-free widget that any website can add.',
+    'The "Ask AI" assistant on this site. Google Gemini answers visitors\' questions, streamed live, using only the facts in my portfolio data. The system prompt is built on the server from the same data file that powers the site, so the answers stay accurate.',
   points: [
-    'Retrieval-grounded answers: relevant content is found first, so replies stay on topic',
-    'Optional Gemini mode through a Cloudflare Worker that keeps the API key off the browser',
-    'Falls back to built-in search when the AI service is unavailable',
-    'Standalone package: one script tag, or feed it any page or Markdown',
+    'Streams Gemini replies word by word through a serverless proxy, so the API key never reaches the browser',
+    'Grounded prompting: answers only from the portfolio data, declines off-topic requests, ignores prompt-injection attempts',
+    'Safeguards: origin allow-list, message-length cap, limited chat history and per-IP rate limiting',
+    'Falls back to a built-in search engine when the AI service is unavailable',
   ],
-  tags: ['JavaScript', 'Shadow DOM', 'BM25 search', 'RAG', 'Gemini API', 'Cloudflare Workers'],
+  tags: ['Google Gemini API', 'Prompt engineering', 'Streaming (SSE)', 'Cloudflare Workers', 'JavaScript', 'Shadow DOM'],
   link: 'https://github.com/Saranramani/saranramani.github.io/tree/main/packages/folio-chat',
 }
 
@@ -174,12 +176,12 @@ export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud
 export const certIssuer = 'Anthropic Academy'
 
 export const certifications = [
-  { title: 'Claude 101', topic: 'Claude', url: 'https://verify.skilljar.com/c/mv4no7vnikez' },
-  { title: 'Claude Code 101', topic: 'Claude Code', url: 'https://verify.skilljar.com/c/i6939yjdq6xj' },
-  { title: 'Introduction to Claude Cowork', topic: 'Claude Cowork', url: 'https://verify.skilljar.com/c/ojk6oohr4vsq' },
-  { title: 'Claude Code in Action', topic: 'Claude Code', url: 'https://verify.skilljar.com/c/orvg2cqmbiwh' },
-  { title: 'AI Fluency Framework: Foundations', topic: 'AI Fluency', url: 'https://verify.skilljar.com/c/zsix5dt2d99w' },
-  { title: 'Introduction to MCP', topic: 'Model Context Protocol', url: 'https://verify.skilljar.com/c/3ett9vmmghb3' },
+  { title: 'Claude 101', topic: 'Claude', url: '' },
+  { title: 'Claude Code 101', topic: 'Claude Code', url: '' },
+  { title: 'Introduction to Claude Cowork', topic: 'Claude Cowork', url: '' },
+  { title: 'Claude Code in Action', topic: 'Claude Code', url: '' },
+  { title: 'AI Fluency Framework: Foundations', topic: 'AI Fluency', url: '' },
+  { title: 'Introduction to MCP', topic: 'Model Context Protocol', url: '' },
   // ---- blank slots: fill in to show ----
   { title: '', issuer: '', topic: '', url: '' },
   { title: '', issuer: '', topic: '', url: '' },

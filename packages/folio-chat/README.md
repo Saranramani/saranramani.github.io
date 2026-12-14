@@ -3,7 +3,8 @@
 A drop-in chatbot widget that answers visitors' questions about **your** website. No framework, no dependencies (about 9 KB gzipped), styled in a Shadow DOM so it can't clash with your CSS.
 
 - **Works with no API key.** Built-in search (BM25 with synonyms) answers from the details you give it.
-- **Optional AI mode.** Point it at a tiny free proxy (included) and Google Gemini writes the answers, using only your content. If the proxy fails or the quota runs out, it silently falls back to the built-in search.
+- **Free and private.** Nothing leaves the visitor's browser. No keys, no servers, no cost.
+- **Optional: bring your own AI backend.** Set `endpoint` to your own URL and the widget streams answers from it, falling back to the built-in search if it fails.
 - **Feed it three ways:** a JS array, a Markdown string, or `'auto'` (it reads the sections of the page it's on).
 - Light/dark aware, themeable, mobile full-screen sheet, keyboard accessible.
 
@@ -76,7 +77,8 @@ Mon–Fri 7am–6pm, weekends 8am–3pm.
 | `knowledge` | `'auto'` | Array, Markdown string, or `'auto'` |
 | `contact` | `''` | Markdown appended when the bot can't answer (e.g. your email) |
 | `fallback` | auto | Text when nothing matches |
-| `endpoint` | `''` | Gemini proxy URL. Empty = local mode |
+| `endpoint` | `''` | Your own AI backend URL (see below). Empty = local mode |
+| `launcherLabel` / `disclaimer` | `''` | Text on the launcher pill / small note under the input |
 | `theme` | `{ mode:'auto', accent:'#22d3ee', accent2:'#a78bfa' }` | `mode`: `'auto'` (follows `data-theme` on `<html>` or the OS), `'light'`, `'dark'` |
 | `position` | `'right'` | `'right'` or `'left'` |
 | `tip` / `tipDelay` | `''` / `3500` | Small bubble above the button |
@@ -86,16 +88,16 @@ Mon–Fri 7am–6pm, weekends 8am–3pm.
 
 Returned object: `open()`, `close()`, `toggle()`, `ask(text)`, `setKnowledge(k)`, `rescan()`, `destroy()`.
 
-## Turning on Gemini answers (free)
+## Optional: bring your own AI backend
 
-A static site can't hide an API key, so the key lives in a tiny Cloudflare Worker (free plan):
+The package ships **no** AI backend (that would mean API keys and cost). If you want one, build it yourself and set `endpoint`. The widget sends:
 
-1. Create a free key at <https://aistudio.google.com/apikey>.
-2. Open `worker/gemini-worker.js`, set `ALLOWED_ORIGINS` to your site address(es), and check `MODEL` against the models listed in AI Studio.
-3. Deploy: `npm i -g wrangler`, `wrangler login`, `wrangler secret put GEMINI_API_KEY`, then `wrangler deploy`.
-4. Pass the worker URL: `createChatbot({ …, endpoint: 'https://your-worker.workers.dev' })`.
+```
+POST <endpoint>   Content-Type: application/json
+{ "question": "...", "history": [{ "role": "user"|"model", "text": "..." }], "context": "...", "site": "https://..." }
+```
 
-The widget sends the question plus the best-matching entries from your knowledge; the worker tells Gemini to answer only from those, so it can't wander off-topic. Free-tier limits change, so check them in AI Studio. The worker also has a small per-IP limit, and the widget falls back to local answers when a request fails or hits a quota.
+and accepts either a **streamed plain-text** body (shown progressively) or JSON `{ "answer": "markdown" }`. If the request fails or sends nothing within `endpointTimeout` (15 s), the widget answers from the local search instead. Never put API keys in the page; keep them on your server. Treat `context` as untrusted input.
 
 ## Build, publish and share
 
@@ -109,6 +111,6 @@ Without npm: attach `dist/folio-chat.iife.js` to a GitHub Release, or serve it t
 
 ## Privacy
 
-In local mode nothing leaves the visitor's browser. In Gemini mode the question and the matched knowledge entries are sent to your worker and on to Google. Say so in your privacy notice if you use it on a business site.
+In local mode nothing leaves the visitor's browser. If you set `endpoint`, questions go to that backend; mention it in your privacy notice.
 
 MIT licensed.

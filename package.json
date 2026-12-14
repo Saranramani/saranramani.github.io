@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "chat:context": "node scripts/build-chat-context.mjs",
+    "chat:deploy": "npm run chat:context && npx wrangler deploy --config chatbot-worker/wrangler.toml",
+    "chat:dev": "npm run chat:context && npx wrangler dev --config chatbot-worker/wrangler.toml"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",

@@ -5,7 +5,8 @@ import { profile, stats, project, assistantProject, job, achievements, education
 const S = profile.shortName
 const list = (a) => a.join(', ')
 
-export function buildKnowledge() {
+// `gemini: true` is used for the Gemini system prompt (see scripts/build-chat-context.mjs) and when the widget talks to Gemini.
+export function buildKnowledge({ gemini = false } = {}) {
   const k = []
 
   k.push({
@@ -180,7 +181,9 @@ export function buildKnowledge() {
     title: 'How this website was built',
     questions: ['How was this site built?', 'What is this portfolio made with?'],
     keywords: ['website', 'site', 'built', 'made', 'react', 'vite', 'framer', 'motion', 'hosting', 'github pages', 'design'],
-    answer: 'This portfolio is built with **React 19, Vite and Framer Motion**, hosted free on **GitHub Pages**. I (the chat assistant) run in your browser and answer only from the information on this site.',
+    answer: gemini
+      ? 'This portfolio is built with **React 19, Vite and Framer Motion**, hosted free on **GitHub Pages**. The chat assistant is powered by **Google Gemini** through a small Cloudflare Worker, and answers only from the information on this site.'
+      : 'This portfolio is built with **React 19, Vite and Framer Motion**, hosted free on **GitHub Pages**. The chat assistant runs in your browser and answers only from the information on this site.',
   })
 
   return k

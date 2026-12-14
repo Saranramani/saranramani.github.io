@@ -54,8 +54,8 @@ export function createChatbot(opts = {}) {
     fallback: '',
     contact: '', // markdown shown when the bot doesn't know, e.g. "Email me at [a@b.com](mailto:a@b.com)"
     knowledge: 'auto', // array | 'auto' (scan the page) | markdown string
-    endpoint: '', // optional: your Gemini proxy URL (see /worker). Empty = fully local mode.
-    endpointTimeout: 12000,
+    endpoint: '', // optional: URL of YOUR own AI backend (see README). Empty = fully local, free, no key.
+    endpointTimeout: 15000, // max silence while waiting for / receiving a reply
     synonyms: {},
     minScore: 1.1,
     position: 'right', // 'right' | 'left'
@@ -217,23 +217,45 @@ export function createChatbot(opts = {}) {
     (o.fallback || `I couldn't find that on this site. Try asking about ${o.owner ? poss : 'the'} ${o.suggestions.length ? 'topics below' : 'main topics of this site'}.`) +
     (o.contact ? `\n\n${o.contact}` : '')
 
-  const remote = async (q, context) => {
+  // Calls your AI endpoint. Reads either a streamed plain-text reply (shown as it arrives) or a JSON {answer}.
+  // Throws only when NOTHING was received, so the caller can fall back to local answers.
+  const remote = async (q, context, onText) => {
     const ctl = new AbortController()
-    const to = setTimeout(() => ctl.abort(), o.endpointTimeout)
+    let idle = setTimeout(() => ctl.abort(), o.endpointTimeout)
+    const bump = () => { clearTimeout(idle); idle = setTimeout(() => ctl.abort(), o.endpointTimeout) }
+    let acc = ''
     try {
       const r = await fetch(o.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q, context, history: history.slice(-6), site: who }),
+        body: JSON.stringify({ question: q, history: history.slice(-10), context, site: who }),
         signal: ctl.signal,
       })
       if (!r.ok) throw new Error(String(r.status))
-      const j = await r.json()
-      if (!j.answer) throw new Error('empty')
-      return j.answer
+      if ((r.headers.get('content-type') || '').includes('application/json')) {
+        const j = await r.json()
+        acc = String(j.answer || '')
+        if (acc) onText(acc)
+      } else {
+        const reader = r.body.getReader()
+        const dec = new TextDecoder()
+        for (;;) {
+          const { value, done } = await reader.read()
+          if (done) break
+          bump()
+          acc += dec.decode(value, { stream: true })
+          if (acc.trim()) onText(acc)
+        }
+        acc += dec.decode()
+      }
+    } catch (e) {
+      if (!acc.trim()) throw e // nothing shown yet -> caller falls back
+      // a stream that broke half-way keeps what already arrived
     } finally {
-      clearTimeout(to)
+      clearTimeout(idle)
     }
+    if (!acc.trim()) throw new Error('empty')
+    return acc.trim()
   }
 
   let busy = false
@@ -247,7 +269,7 @@ export function createChatbot(opts = {}) {
     history.push({ role: 'user', text: q })
     const t = typing()
     const started = Date.now()
-    let answer, more = []
+    let answer, more = [], streamed = null
 
     const talkHit = SMALLTALK.find((s) => s.re.test(q) && q.split(/\s+/).length <= 7)
     if (talkHit) {
@@ -256,7 +278,12 @@ export function createChatbot(opts = {}) {
       const local = localAnswer(q)
       if (o.endpoint) {
         try {
-          answer = await remote(q, local ? local.context : retriever.search(q, 5).map((r) => ({ title: r.entry.title, text: r.entry.answer })))
+          const ctx = local ? local.context : retriever.search(q, 5).map((r) => ({ title: r.entry.title, text: r.entry.answer }))
+          answer = await remote(q, ctx, (txt) => {
+            if (!streamed) { t.remove(); streamed = add('bot', '') }
+            streamed.innerHTML = render(txt)
+            scroll()
+          })
         } catch (e) {
           answer = null // network / quota problem -> silently use the local engine
         }
@@ -270,7 +297,8 @@ export function createChatbot(opts = {}) {
     const wait = Math.max(0, 450 - (Date.now() - started))
     await new Promise((r) => setTimeout(r, wait))
     t.remove()
-    add('bot', answer)
+    if (streamed) streamed.innerHTML = render(answer)
+    else add('bot', answer)
     history.push({ role: 'assistant', text: answer })
     showMore(more)
     busy = false

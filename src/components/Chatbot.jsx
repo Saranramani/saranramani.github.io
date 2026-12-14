@@ -4,10 +4,11 @@ import { profile } from '../data'
 import { buildKnowledge } from '../chatKnowledge'
 
 // Mounts the folio-chat widget. Fully local by default (no key needed).
-// To turn on Gemini answers, deploy chatbot-worker/ and set VITE_CHAT_ENDPOINT (see README).
+// Gemini mode: deploy chatbot-worker/ and paste its URL into profile.chatEndpoint in data.js (or set VITE_CHAT_ENDPOINT).
+// The local engine stays as an automatic fallback when the AI service is unreachable or out of quota.
 export default function Chatbot() {
   useEffect(() => {
-    const endpoint = import.meta.env.VITE_CHAT_ENDPOINT || ''
+    const endpoint = import.meta.env.VITE_CHAT_ENDPOINT || profile.chatEndpoint || ''
     const bot = createChatbot({
       name: `Ask about ${profile.shortName}`,
       owner: profile.shortName,
@@ -20,7 +21,7 @@ export default function Chatbot() {
         'What Claude certifications are completed?',
         `Is ${profile.shortName} open to new roles?`,
       ],
-      knowledge: buildKnowledge(),
+      knowledge: buildKnowledge({ gemini: !!endpoint }),
       contact: `Not what you were looking for? Email [${profile.email}](mailto:${profile.email}).`,
       launcherLabel: 'Ask AI about me',
       disclaimer: endpoint ? `AI answers can be wrong. Please confirm important details with ${profile.shortName}.` : '',
