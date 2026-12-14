@@ -1,28 +1,14 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { profile, stats, project, job, achievements, education, skills, skillCategories } from '../data'
-import { Icon, LinkedInIcon } from './Icons'
+import { profile, stats, project, assistantProject, job, achievements, skills, skillCategories, certList, certIssuer } from '../data'
+import { Icon, LinkedInIcon, GitHubIcon } from './Icons'
 import TechIcon from './TechIcon'
+import Orbit from './Orbit'
 import { Reveal, SectionTitle, GlowCard, CountUp, MagneticLink } from './ui'
 
-/* ---------------- Marquee ---------------- */
-const marqueeItems = ['react', 'redux', 'js', 'python', 'django', 'drf', 'mysql', 'mariadb', 'aws', 'stripe', 'nginx', 'jest', 'pytest', 'git']
+/* ---------------- Shared names (used by Experience) ---------------- */
 const names = { react: 'React', redux: 'Redux', js: 'JavaScript', python: 'Python', django: 'Django', drf: 'DRF', mysql: 'MySQL', mariadb: 'MariaDB', aws: 'AWS', stripe: 'Stripe', nginx: 'Nginx', jest: 'Jest', pytest: 'PyTest', git: 'Git' }
 
-export function Marquee() {
-  const row = [...marqueeItems, ...marqueeItems]
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee-track">
-        {row.map((n, i) => (
-          <span className="marquee-item" key={i}>
-            <TechIcon name={n} size={22} /> {names[n]}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 /* ---------------- About ---------------- */
 function LocalTime() {
@@ -40,65 +26,43 @@ export function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <SectionTitle eyebrow="About" title={<>Engineer who cares about <span className="grad-text">getting it right</span>.</>} />
-        <div className="bento">
-          <Reveal className="b-intro">
-            <GlowCard className="card intro-card">
-              <div className="avatar">
-                <span>SR</span>
-                <i className="avatar-ring" />
-              </div>
-              <p className="intro-big">
-                I'm <b>Saran</b>, a full-stack developer from Chennai who enjoys the parts of software that have to be
-                <span className="hl"> exactly right</span>.
-              </p>
-              <p>
-                Real-time availability, conflict-free reservations, money moving between merchants, and integrations with
-                systems that speak very different languages. I own features end-to-end, from React UI and Django REST APIs
-                to database design, background jobs and tests.
-              </p>
-              <p>
-                I dig into unfamiliar code, solve hard problems on my own, and work directly with US clients.
-              </p>
-            </GlowCard>
+        <SectionTitle title="About me" />
+        <div className="about-grid">
+          <Reveal className="about-copy">
+            <p>
+              I'm a <b>Full-Stack Developer</b> with <b>3.5+ years</b> of experience at E2 Infosystems in Chennai.
+              I hold a B.E. in Electronics and Communication Engineering and moved into software development, where I now work across the
+              whole stack: React interfaces, Django REST APIs and the databases behind them.
+            </p>
+            <p>
+              Most of my work is on a production booking platform where speed and reliability matter. I pick up new technologies quickly,
+              solve hard problems on my own, and am comfortable diving into unfamiliar code (I fixed a 3D Vista defect in a day with no
+              prior exposure). I handle US clients directly and have trained junior developers.
+            </p>
+            <p>
+              I'm also expanding my skills with AI: I use tools like Claude Code and ChatGPT hands-on to build and ship faster, have completed
+              Anthropic Academy courses on Claude, Claude Code and MCP, and I'm now moving into generative AI work, starting with the
+              assistant on this site.
+            </p>
+            <ul className="about-facts">
+              <li><Icon name="pin" size={16} /> <span>Based in {profile.location}, native of {profile.native}</span></li>
+              <li><Icon name="clock" size={16} /> <span>Local time <b><LocalTime /></b> (IST)</span></li>
+            </ul>
           </Reveal>
+          <div className="about-orbit"><Orbit /></div>
+        </div>
 
+        <div className="stat-row">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={0.08 * i} className="b-stat">
+            <Reveal key={s.label} delay={0.06 * i}>
               <GlowCard className="card stat-card">
                 <div className={`stat-num c${i}`}>
-                  <CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} />
+                  <CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
                 </div>
                 <p>{s.label}</p>
               </GlowCard>
             </Reveal>
           ))}
-
-          <Reveal className="b-now" delay={0.1}>
-            <GlowCard className="card now-card">
-              <div className="card-label"><span className="live-dot" /> Currently</div>
-              <h3>Building <span className="grad-text">Campsite360</span></h3>
-              <p>A multi-tenant campground booking platform at E2 Infosystems, used by campground and tour operators in the US.</p>
-            </GlowCard>
-          </Reveal>
-
-          <Reveal className="b-time" delay={0.15}>
-            <GlowCard className="card time-card">
-              <div className="card-label"><Icon name="clock" size={14} /> Local time</div>
-              <div className="time"><LocalTime /></div>
-              <p>{profile.location} · IST</p>
-              <div className="globe" aria-hidden="true"><i /><i /><i /></div>
-            </GlowCard>
-          </Reveal>
-
-          <Reveal className="b-edu" delay={0.2}>
-            <GlowCard className="card edu-card">
-              <div className="card-label"><Icon name="cap" size={14} /> Education</div>
-              <h3>B.E. ECE</h3>
-              <p>{education.school.split(',')[0]}</p>
-              <div className="edu-meta"><span>{education.grade}</span><span>{education.period}</span></div>
-            </GlowCard>
-          </Reveal>
         </div>
       </div>
     </section>
@@ -143,9 +107,8 @@ export function Work() {
     <section id="work" className="section">
       <div className="container">
         <SectionTitle
-          eyebrow="Featured work"
-          title={<>Real products, <span className="grad-text">real users</span>.</>}
-          sub="The production platform I build and maintain every day, from the interface down to the database."
+          title={'Projects'}
+          sub="A production platform I build every day, and a personal project that applies generative AI."
         />
         <Reveal>
           <GlowCard className="card project-card">
@@ -168,6 +131,26 @@ export function Work() {
             </div>
           </GlowCard>
         </Reveal>
+
+        <Reveal delay={0.05}>
+          <GlowCard className="card ai-project">
+            <div className="ai-top">
+              <div>
+                <h3>{assistantProject.name}</h3>
+                <p className="ai-tagline">{assistantProject.tagline}</p>
+              </div>
+              <span className="project-badge"><Icon name="sparkle" size={14} /> Personal project</span>
+            </div>
+            <p className="project-desc">{assistantProject.description}</p>
+            <ul className="ai-points">
+              {assistantProject.points.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+            <div className="ai-foot">
+              <div className="tags">{assistantProject.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+              <a className="ai-link" href={assistantProject.link} target="_blank" rel="noopener">View source <Icon name="arrowUpRight" size={14} /></a>
+            </div>
+          </GlowCard>
+        </Reveal>
       </div>
     </section>
   )
@@ -178,21 +161,19 @@ export function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <SectionTitle
-          eyebrow="Experience"
-          title={<>What I've <span className="grad-text">built &amp; shipped</span>.</>}
-        />
+        <SectionTitle title={'Experience'} />
         <div className="exp-grid">
           <Reveal className="exp-side">
             <GlowCard className="card company-card">
               <div className="company-logo">E2</div>
-              <h3>{job.role}</h3>
+              <h3 className="grad-text">{job.role}</h3>
+              <p className="company-alt">{job.alt}</p>
               <p className="company-name">{job.company}</p>
               <ul className="company-meta">
                 <li><Icon name="calendar" size={16} /> {job.period}</li>
                 <li><Icon name="pin" size={16} /> {job.location}</li>
                 <li><Icon name="layers" size={16} /> Project: {job.project}</li>
-                <li><Icon name="users" size={16} /> US client interaction</li>
+                <li><Icon name="users" size={16} /> Handles US clients directly</li>
               </ul>
               <div className="stack-icons">
                 {['react', 'redux', 'django', 'python', 'mysql', 'stripe', 'aws'].map((n) => (
@@ -229,11 +210,7 @@ export function Skills() {
   return (
     <section id="skills" className="section">
       <div className="container">
-        <SectionTitle
-          eyebrow="Skills"
-          title={<>The <span className="grad-text">toolbox</span>.</>}
-          sub="What I use to design, build, test and ship."
-        />
+        <SectionTitle title="Skills" sub="What I use to design, build, test and ship." />
         <Reveal className="filter-bar">
           {skillCategories.map((c) => (
             <button key={c} onClick={() => setCat(c)} className={cat === c ? 'active' : ''}>
@@ -264,6 +241,39 @@ export function Skills() {
             ))}
           </AnimatePresence>
         </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Certifications ---------------- */
+export function Certifications() {
+  if (!certList.length) return null
+  return (
+    <section id="certifications" className="section">
+      <div className="container">
+        <SectionTitle title="Certifications" sub="Courses I've completed and applied hands-on." />
+        <div className="cert-grid">
+          {certList.map((c, i) => (
+            <Reveal key={c.title} delay={(i % 3) * 0.06}>
+              <GlowCard className="card cert-card">
+                <span className="cert-ico"><Icon name="award" size={20} /></span>
+                <div className="cert-body">
+                  <h4>{c.title}</h4>
+                  <p className="cert-issuer">{c.issuer || certIssuer}</p>
+                  {c.topic && <span className="tag">{c.topic}</span>}
+                  {c.url ? (
+                    <a className="cert-verify" href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${c.title} (opens in a new tab)`}>
+                      <Icon name="shield" size={15} /> Verify <Icon name="arrowUpRight" size={13} />
+                    </a>
+                  ) : (
+                    import.meta.env.DEV && <span className="cert-verify is-off" title="Add a url for this certificate in src/data.js">Verify · add link in data.js</span>
+                  )}
+                </div>
+              </GlowCard>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -301,6 +311,11 @@ export function Contact() {
               <MagneticLink className="btn btn-ghost btn-lg" href={profile.linkedin} target="_blank" rel="noopener">
                 <LinkedInIcon /> LinkedIn
               </MagneticLink>
+              {profile.github && (
+                <MagneticLink className="btn btn-ghost btn-lg" href={profile.github} target="_blank" rel="noopener">
+                  <GitHubIcon /> GitHub
+                </MagneticLink>
+              )}
             </div>
             <button className="copy-email" onClick={copy}>
               <span>{profile.email}</span>

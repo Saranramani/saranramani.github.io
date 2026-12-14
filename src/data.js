@@ -3,31 +3,36 @@
 export const profile = {
   name: 'Saranprabhakaran Ramani',
   shortName: 'Saran',
-  role: 'Full-Stack Developer',
-  location: 'Erode, India',
+  designation: 'Programmer', // official designation (payslip). Shown only in Experience and when someone asks the chatbot about the designation
+  role: 'Full-Stack Developer', // used everywhere else
+  location: 'Chennai, India',
+  native: 'Erode',
   timezone: 'Asia/Kolkata',
   email: 'saranramani46@gmail.com',
   linkedin: 'https://linkedin.com/in/saranprabhakaran',
-  github: '', // add your GitHub profile URL here, e.g. 'https://github.com/your-username'
+  github: 'https://github.com/Saranramani',
   resume: 'resume.pdf',
-  rotatingWords: ['reliable', 'scalable', 'fast', 'well-tested'],
+  // Short note shown on the landing page.
+  intro:
+    'Full-stack developer building reliable web products with React and Django: booking platforms, payments, third-party integrations and fast APIs.',
   summary:
-    'Full-stack developer with 3+ years of hands-on experience building and maintaining production web applications with React, Redux and Django REST Framework, from database design and third-party integrations to payments and tests.',
+    '3.5+ years of hands-on experience building and maintaining production web applications with React, Redux and Django REST Framework, from database design and third-party integrations to payments and tests.',
 }
 
 export const nav = [
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const stats = [
-  { value: 3, suffix: '+', label: 'Years building production apps' },
-  { value: 55, prefix: '29–', suffix: '%', label: 'Faster API responses after DB redesign' },
+  { value: 3.5, decimals: 1, suffix: '+', label: 'Years building production apps' },
   { value: 2, suffix: '', label: 'PMS platforms integrated into one flow' },
-  { value: 1, suffix: ' day', label: 'To fix an unfamiliar 3D Vista defect' },
+  { value: 1, suffix: '', label: 'Day to fix an unfamiliar 3D Vista defect' },
+  { value: 55, prefix: '29–', suffix: '%', label: 'Faster API responses after DB redesign' },
 ]
 
 export const project = {
@@ -43,9 +48,25 @@ export const project = {
   ],
 }
 
+export const assistantProject = {
+  name: 'Portfolio Assistant',
+  tagline: 'AI chatbot that answers questions about this portfolio',
+  description:
+    'The "Ask AI" assistant on this site. It searches the portfolio content to find the facts that match a question, then answers from them only. Packaged as a reusable, dependency-free widget that any website can add.',
+  points: [
+    'Retrieval-grounded answers: relevant content is found first, so replies stay on topic',
+    'Optional Gemini mode through a Cloudflare Worker that keeps the API key off the browser',
+    'Falls back to built-in search when the AI service is unavailable',
+    'Standalone package: one script tag, or feed it any page or Markdown',
+  ],
+  tags: ['JavaScript', 'Shadow DOM', 'BM25 search', 'RAG', 'Gemini API', 'Cloudflare Workers'],
+  link: 'https://github.com/Saranramani/saranramani.github.io/tree/main/packages/folio-chat',
+}
+
 export const job = {
   company: 'E2 Infosystems Pvt Ltd',
-  role: 'Full-Stack Developer',
+  role: 'Programmer',
+  alt: 'Full-Stack Developer',
   period: 'Jun 2023 — Present',
   location: 'Chennai, India',
   project: 'Campsite360',
@@ -58,31 +79,39 @@ export const achievements = [
     text: 'Built on Django’s auth layer. Super admins onboard companies and manage every campground; company admins are scoped to their own campgrounds and configure PMS integration, bookings and camp settings that drive each live booking widget.',
   },
   {
+    icon: 'card',
+    title: 'Stripe Connect payments',
+    text: 'Built the backend for Stripe Connect, enabling secure multi-merchant transactions.',
+  },
+  {
     icon: 'plug',
     title: 'Parallel PMS integrations',
     text: 'Two structurally different upstream systems, NewBook (SOAP/XML) and ResNexus (REST/JSON), behind a single booking flow serving every tenant campground.',
   },
   {
-    icon: 'card',
-    title: 'Stripe Connect payments',
-    text: 'Built the backend for Stripe Connect, enabling secure multi-merchant transactions.',
+    icon: 'cpu',
+    title: 'Image processing automation',
+    metric: 'OCR',
+    keywords: ['image', 'processing', 'ocr', 'opencv', 'tesseract', 'hotspot', 'hotspots', 's3', 'virtual', 'tour', 'sites', 'mapping', 'automation'],
+    text: 'Downloads the virtual-tour hotspot images from AWS S3, reads the site name printed on each image with OpenCV + Tesseract OCR, and maps every hotspot to its campground site automatically.',
+  },
+  {
+    icon: 'clock',
+    title: 'Background jobs',
+    keywords: ['background', 'jobs', 'scheduled', 'cron', 'mutex', 'newbook', 'drift', 'cleanup', 'delete', 'availability', 'stale', 'database'],
+    text: 'Two mutex-guarded scheduled jobs: one detects NewBook configuration drift (categories, services, taxes); the other deletes stale availability records older than 15 days so the database stays lean.',
+  },
+  {
+    icon: 'bug',
+    title: 'Fast, independent debugging',
+    metric: '1',
+    text: 'Fixed a 3D Vista virtual-tour hotspot click defect in a single day with no prior exposure, by reverse-engineering its event handling.',
   },
   {
     icon: 'bolt',
     title: 'Database performance',
     metric: '29–55%',
     text: 'Redesigned the availability tables with partitioning, cutting API response latency by 29–55%.',
-  },
-  {
-    icon: 'cpu',
-    title: 'Background automation & OCR',
-    text: 'Mutex-guarded scheduled jobs: one detects NewBook configuration drift (categories, services, taxes); another runs an OpenCV + Tesseract OCR pipeline that links S3-hosted virtual-tour images to campground sites.',
-  },
-  {
-    icon: 'bug',
-    title: 'Fast, independent debugging',
-    metric: '1 day',
-    text: 'Fixed a 3D Vista virtual-tour hotspot click defect in a single day with no prior exposure, by reverse-engineering its event handling.',
   },
   {
     icon: 'flask',
@@ -128,6 +157,38 @@ export const skills = [
   { name: 'Git & GitHub', cat: 'Testing & Tools', icon: 'git' },
   { name: 'Tesseract OCR', cat: 'Testing & Tools', icon: 'ocr' },
   { name: '3D Vista', cat: 'Testing & Tools', icon: 'vista' },
+  { name: 'Claude Code', cat: 'AI Tools', icon: 'claude' },
+  { name: 'Claude Cowork', cat: 'AI Tools', icon: 'claude' },
+  { name: 'ChatGPT', cat: 'AI Tools', icon: 'chatgpt' },
+  { name: 'MCP', cat: 'AI Tools', icon: 'mcp' },
 ]
 
-export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & Payments', 'Testing & Tools']
+export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & Payments', 'Testing & Tools', 'AI Tools']
+
+// ---------------------------------------------------------------------------
+// Certifications (Anthropic Academy courses with hands-on practice).
+// Entries with an EMPTY `title` are not shown, so the blank slots at the bottom are ready for you:
+// fill in `title` (and optionally `url`, `topic`, `issuer`) and it appears on the site automatically.
+// A card with a `url` gets a "Verify" button that opens the link in a new tab.
+// ---------------------------------------------------------------------------
+export const certIssuer = 'Anthropic Academy'
+
+export const certifications = [
+  { title: 'Claude 101', topic: 'Claude', url: 'https://verify.skilljar.com/c/mv4no7vnikez' },
+  { title: 'Claude Code 101', topic: 'Claude Code', url: 'https://verify.skilljar.com/c/i6939yjdq6xj' },
+  { title: 'Introduction to Claude Cowork', topic: 'Claude Cowork', url: 'https://verify.skilljar.com/c/ojk6oohr4vsq' },
+  { title: 'Claude Code in Action', topic: 'Claude Code', url: 'https://verify.skilljar.com/c/orvg2cqmbiwh' },
+  { title: 'AI Fluency Framework: Foundations', topic: 'AI Fluency', url: 'https://verify.skilljar.com/c/zsix5dt2d99w' },
+  { title: 'Introduction to MCP', topic: 'Model Context Protocol', url: 'https://verify.skilljar.com/c/3ett9vmmghb3' },
+  // ---- blank slots: fill in to show ----
+  { title: '', issuer: '', topic: '', url: '' },
+  { title: '', issuer: '', topic: '', url: '' },
+  { title: '', issuer: '', topic: '', url: '' },
+]
+
+// Links pasted without "https://" are fixed automatically.
+const withProtocol = (u) => {
+  const t = (u || '').trim()
+  return t && !/^https?:\/\//i.test(t) ? `https://${t}` : t
+}
+export const certList = certifications.filter((c) => c.title.trim()).map((c) => ({ ...c, url: withProtocol(c.url) }))

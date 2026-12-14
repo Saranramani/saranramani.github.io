@@ -1,0 +1,5 @@
+# Deploys the Gemini proxy for the portfolio chatbot to Cloudflare Workers (free plan).
+# Usage (from this folder):   npx wrangler login   then   npx wrangler secret put GEMINI_API_KEY   then   npx wrangler deploy
+name = "portfolio-chat"
+main = "../packages/folio-chat/worker/gemini-worker.js"
+compatibility_date = "2025-01-01"

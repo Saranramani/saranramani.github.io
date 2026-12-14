@@ -2,7 +2,8 @@ import { MotionConfig } from 'framer-motion'
 import Background from './components/Background'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import { Marquee, About, Work, Experience, Skills, Contact, Footer } from './components/Sections'
+import Chatbot from './components/Chatbot'
+import { About, Work, Experience, Skills, Certifications, Contact, Footer } from './components/Sections'
 
 export default function App() {
   return (
@@ -11,14 +12,15 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <About />
         <Work />
         <Experience />
         <Skills />
+        <Certifications />
         <Contact />
       </main>
       <Footer />
+      <Chatbot />
     </MotionConfig>
   )
 }
