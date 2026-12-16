@@ -5,3 +5,6 @@ dist
 .dev.vars
 .wrangler
 .env.local
+.env
+.env.*
+!.env.example

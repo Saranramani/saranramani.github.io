@@ -1,8 +1,0 @@
-# Cloudflare Worker (free plan) that powers the Gemini assistant. See README.md in this folder.
-name = "portfolio-chat"
-main = "gemini-worker.js"
-compatibility_date = "2025-01-01"
-
-[vars]
-# Check the current free-tier model names in Google AI Studio and change this if needed.
-GEMINI_MODEL = "gemini-2.5-flash"

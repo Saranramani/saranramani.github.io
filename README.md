@@ -14,7 +14,6 @@ Open http://localhost:5173
 ## Edit content
 
 Everything you'd want to change lives in **`src/data.js`**: profile, stats, project, achievements, skills, **certifications**.
-The chatbot's knowledge is built from that same file (`src/chatKnowledge.js`), so updating `data.js` updates the bot too.
 Replace `public/resume.pdf` to update the résumé download.
 
 ## Deploy to GitHub Pages (free)
@@ -31,7 +30,6 @@ Your site: `https://<your-username>.github.io/` (or `https://<your-username>.git
 ```
 src/
   data.js              ← all content (incl. certifications)
-  chatKnowledge.js     ← builds the chatbot's answers from data.js (+ extra Q&A)
   styles.css           ← theme (dark + light) and layout
   App.jsx
   components/
@@ -39,14 +37,7 @@ src/
     Nav.jsx            ← name on the left, links on the right, theme toggle, mobile menu
     Hero.jsx           ← landing: name, short note, contact details
     Orbit.jsx          ← animated tech orbit (shown in Skills)
-    Sections.jsx       ← About, Work, Experience, Skills, Certifications, Contact, Footer
-    Chatbot.jsx        ← mounts the chat widget
+    Sections.jsx       ← About, Experience, Work, Skills, Certifications, Contact, Footer
     TechIcon.jsx, Icons.jsx, ui.jsx
-chatbot-worker/        ← private Gemini worker for this portfolio (Cloudflare, free plan)
-packages/
-  folio-chat/          ← the standalone, reusable chatbot package (own README, build, demo; free, plain, no AI backend)
 ```
 
-## Chatbot
-
-Works out of the box in local mode (no API key). To enable Gemini answers, deploy the worker from `chatbot-worker/` (see its README) and set `profile.chatEndpoint` in `src/data.js` (or `VITE_CHAT_ENDPOINT` in `.env.local`). The standalone widget is in `packages/folio-chat/README.md`.

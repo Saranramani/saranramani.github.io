@@ -22,10 +22,6 @@ const badges = {
   git: { bg: '#f05032', fg: '#fff', t: 'git' },
   ocr: { bg: '#334155', fg: '#fff', t: 'OCR' },
   vista: { bg: '#0284c7', fg: '#fff', t: '3D' },
-  ai: { bg: '#7c3aed', fg: '#fff', t: 'AI' },
-  claude: { bg: '#d97757', fg: '#fff', t: 'Cl' },
-  chatgpt: { bg: '#10a37f', fg: '#fff', t: 'GPT' },
-  mcp: { bg: '#334155', fg: '#fff', t: 'MCP' },
 }
 
 export default function TechIcon({ name, size = 28 }) {

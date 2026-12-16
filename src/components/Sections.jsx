@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { profile, stats, project, assistantProject, job, achievements, skills, skillCategories, certList, certIssuer } from '../data'
+import { profile, stats, project, job, achievements, skills, skillCategories, certList, certIssuer } from '../data'
 import { Icon, LinkedInIcon, GitHubIcon } from './Icons'
 import TechIcon from './TechIcon'
 import Orbit from './Orbit'
@@ -38,11 +38,6 @@ export function About() {
               Most of my work is on a production booking platform where speed and reliability matter. I pick up new technologies quickly,
               solve hard problems on my own, and am comfortable diving into unfamiliar code (I fixed a 3D Vista defect in a day with no
               prior exposure). I handle US clients directly and have trained junior developers.
-            </p>
-            <p>
-              I'm also expanding my skills with AI: I use tools like Claude Code and ChatGPT hands-on to build and ship faster, have completed
-              Anthropic Academy courses on Claude, Claude Code and MCP, and I'm now moving into generative AI work, starting with the
-              assistant on this site.
             </p>
             <ul className="about-facts">
               <li><Icon name="pin" size={16} /> <span>Based in {profile.location}, native of {profile.native}</span></li>
@@ -108,7 +103,7 @@ export function Work() {
       <div className="container">
         <SectionTitle
           title={'Projects'}
-          sub="A production platform I build every day, and a personal project that applies generative AI."
+          sub="The production platform I build and maintain every day."
         />
         <Reveal>
           <GlowCard className="card project-card">
@@ -132,25 +127,6 @@ export function Work() {
           </GlowCard>
         </Reveal>
 
-        <Reveal delay={0.05}>
-          <GlowCard className="card ai-project">
-            <div className="ai-top">
-              <div>
-                <h3>{assistantProject.name}</h3>
-                <p className="ai-tagline">{assistantProject.tagline}</p>
-              </div>
-              <span className="project-badge"><Icon name="sparkle" size={14} /> Personal project</span>
-            </div>
-            <p className="project-desc">{assistantProject.description}</p>
-            <ul className="ai-points">
-              {assistantProject.points.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-            <div className="ai-foot">
-              <div className="tags">{assistantProject.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-              <a className="ai-link" href={assistantProject.link} target="_blank" rel="noopener">View source <Icon name="arrowUpRight" size={14} /></a>
-            </div>
-          </GlowCard>
-        </Reveal>
       </div>
     </section>
   )
@@ -162,42 +138,23 @@ export function Experience() {
     <section id="experience" className="section">
       <div className="container">
         <SectionTitle title={'Experience'} />
-        <div className="exp-grid">
-          <Reveal className="exp-side">
-            <GlowCard className="card company-card">
-              <div className="company-logo">E2</div>
-              <h3 className="grad-text">{job.role}</h3>
-              <p className="company-alt">{job.alt}</p>
-              <p className="company-name">{job.company}</p>
-              <ul className="company-meta">
-                <li><Icon name="calendar" size={16} /> {job.period}</li>
-                <li><Icon name="pin" size={16} /> {job.location}</li>
-                <li><Icon name="layers" size={16} /> Project: {job.project}</li>
-                <li><Icon name="users" size={16} /> Handles US clients directly</li>
-              </ul>
-              <div className="stack-icons">
-                {['react', 'redux', 'django', 'python', 'mysql', 'stripe', 'aws'].map((n) => (
-                  <span key={n} title={names[n] || n}><TechIcon name={n} size={26} /></span>
-                ))}
+        <Reveal>
+          <GlowCard className="card exp-card">
+            <div className="exp-head">
+              <div>
+                <h3 className="exp-title">{job.role} <span>({job.alt})</span></h3>
+                <p className="exp-company">{job.company} · Chennai</p>
               </div>
-            </GlowCard>
-          </Reveal>
-
-          <div className="ach-grid">
-            {achievements.map((a, i) => (
-              <Reveal key={a.title} delay={(i % 2) * 0.08} className={a.metric ? 'ach-wrap metric' : 'ach-wrap'}>
-                <GlowCard className="card ach-card">
-                  <div className="ach-head">
-                    <span className="ach-ico"><Icon name={a.icon} size={20} /></span>
-                    {a.metric && <span className="ach-metric grad-text">{a.metric}</span>}
-                  </div>
-                  <h4>{a.title}</h4>
-                  <p>{a.text}</p>
-                </GlowCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+              <span className="exp-date">{job.period.replace('—', '–')}</span>
+            </div>
+            <ul className="exp-list">
+              {achievements.map((a) => (
+                <li key={a.title}><b>{a.title}.</b> {a.text}</li>
+              ))}
+              <li><b>Client work.</b> Handles US clients directly, from requirements to release.</li>
+            </ul>
+          </GlowCard>
+        </Reveal>
       </div>
     </section>
   )
@@ -305,10 +262,7 @@ export function Contact() {
               Hiring for a full-stack role or have an interesting problem in React or Django? My inbox is always open.
             </p>
             <div className="contact-actions">
-              <MagneticLink className="btn btn-primary btn-lg" href={`mailto:${profile.email}`}>
-                <Icon name="mail" size={18} /> Say hello
-              </MagneticLink>
-              <MagneticLink className="btn btn-ghost btn-lg" href={profile.linkedin} target="_blank" rel="noopener">
+              <MagneticLink className="btn btn-primary btn-lg" href={profile.linkedin} target="_blank" rel="noopener">
                 <LinkedInIcon /> LinkedIn
               </MagneticLink>
               {profile.github && (

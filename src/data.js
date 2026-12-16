@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Saranprabhakaran Ramani',
   shortName: 'Saran',
-  designation: 'Programmer', // official designation (payslip). Shown only in Experience and when someone asks the chatbot about the designation
+  designation: 'Programmer', // official designation (payslip). Shown only in the Experience section
   role: 'Full-Stack Developer', // used everywhere else
   location: 'Chennai, India',
   native: 'Erode',
@@ -12,19 +12,17 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/saranprabhakaran',
   github: 'https://github.com/Saranramani',
   resume: 'resume.pdf',
-  // URL of the deployed Gemini worker (chatbot-worker/README.md). Leave '' to use the built-in free search.
-  chatEndpoint: '',
   // Short note shown on the landing page.
   intro:
-    'Full-stack developer building reliable web products with React and Django: booking platforms, payments, third-party integrations and fast APIs.',
+    'Full-stack developer building reliable web products with React and Django: booking platforms, payments, third-party integrations and REST APIs.',
   summary:
     '3.5+ years of hands-on experience building and maintaining production web applications with React, Redux and Django REST Framework, from database design and third-party integrations to payments and tests.',
 }
 
 export const nav = [
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
@@ -48,21 +46,6 @@ export const project = {
     { k: 'Real-time', v: 'Conflict-free bookings' },
     { k: '29–55%', v: 'Lower API latency' },
   ],
-}
-
-export const assistantProject = {
-  name: 'Portfolio Assistant',
-  tagline: 'Gemini-powered chatbot that answers questions about this portfolio',
-  description:
-    'The "Ask AI" assistant on this site. Google Gemini answers visitors\' questions, streamed live, using only the facts in my portfolio data. The system prompt is built on the server from the same data file that powers the site, so the answers stay accurate.',
-  points: [
-    'Streams Gemini replies word by word through a serverless proxy, so the API key never reaches the browser',
-    'Grounded prompting: answers only from the portfolio data, declines off-topic requests, ignores prompt-injection attempts',
-    'Safeguards: origin allow-list, message-length cap, limited chat history and per-IP rate limiting',
-    'Falls back to a built-in search engine when the AI service is unavailable',
-  ],
-  tags: ['Google Gemini API', 'Prompt engineering', 'Streaming (SSE)', 'Cloudflare Workers', 'JavaScript', 'Shadow DOM'],
-  link: 'https://github.com/Saranramani/saranramani.github.io/tree/main/packages/folio-chat',
 }
 
 export const job = {
@@ -94,13 +77,11 @@ export const achievements = [
     icon: 'cpu',
     title: 'Image processing automation',
     metric: 'OCR',
-    keywords: ['image', 'processing', 'ocr', 'opencv', 'tesseract', 'hotspot', 'hotspots', 's3', 'virtual', 'tour', 'sites', 'mapping', 'automation'],
     text: 'Downloads the virtual-tour hotspot images from AWS S3, reads the site name printed on each image with OpenCV + Tesseract OCR, and maps every hotspot to its campground site automatically.',
   },
   {
     icon: 'clock',
     title: 'Background jobs',
-    keywords: ['background', 'jobs', 'scheduled', 'cron', 'mutex', 'newbook', 'drift', 'cleanup', 'delete', 'availability', 'stale', 'database'],
     text: 'Two mutex-guarded scheduled jobs: one detects NewBook configuration drift (categories, services, taxes); the other deletes stale availability records older than 15 days so the database stays lean.',
   },
   {
@@ -159,13 +140,9 @@ export const skills = [
   { name: 'Git & GitHub', cat: 'Testing & Tools', icon: 'git' },
   { name: 'Tesseract OCR', cat: 'Testing & Tools', icon: 'ocr' },
   { name: '3D Vista', cat: 'Testing & Tools', icon: 'vista' },
-  { name: 'Claude Code', cat: 'AI Tools', icon: 'claude' },
-  { name: 'Claude Cowork', cat: 'AI Tools', icon: 'claude' },
-  { name: 'ChatGPT', cat: 'AI Tools', icon: 'chatgpt' },
-  { name: 'MCP', cat: 'AI Tools', icon: 'mcp' },
 ]
 
-export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & Payments', 'Testing & Tools', 'AI Tools']
+export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & Payments', 'Testing & Tools']
 
 // ---------------------------------------------------------------------------
 // Certifications (Anthropic Academy courses with hands-on practice).
@@ -176,12 +153,12 @@ export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud
 export const certIssuer = 'Anthropic Academy'
 
 export const certifications = [
-  { title: 'Claude 101', topic: 'Claude', url: '' },
-  { title: 'Claude Code 101', topic: 'Claude Code', url: '' },
-  { title: 'Introduction to Claude Cowork', topic: 'Claude Cowork', url: '' },
-  { title: 'Claude Code in Action', topic: 'Claude Code', url: '' },
-  { title: 'AI Fluency Framework: Foundations', topic: 'AI Fluency', url: '' },
-  { title: 'Introduction to MCP', topic: 'Model Context Protocol', url: '' },
+  { title: 'Claude 101', topic: 'Claude', url: 'https://verify.skilljar.com/c/mv4no7vnikez' },
+  { title: 'Claude Code 101', topic: 'Claude Code', url: 'https://verify.skilljar.com/c/i6939yjdq6xj' },
+  { title: 'Introduction to Claude Cowork', topic: 'Claude Cowork', url: 'https://verify.skilljar.com/c/ojk6oohr4vsq' },
+  { title: 'Claude Code in Action', topic: 'Claude Code', url: 'https://verify.skilljar.com/c/orvg2cqmbiwh' },
+  { title: 'AI Fluency Framework: Foundations', topic: 'AI Fluency', url: 'https://verify.skilljar.com/c/zsix5dt2d99w' },
+  { title: 'Introduction to MCP', topic: 'Model Context Protocol', url: 'https://verify.skilljar.com/c/3ett9vmmghb3' },
   // ---- blank slots: fill in to show ----
   { title: '', issuer: '', topic: '', url: '' },
   { title: '', issuer: '', topic: '', url: '' },

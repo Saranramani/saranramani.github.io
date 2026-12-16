@@ -17,7 +17,6 @@ export default function Hero() {
     { icon: <Icon name="mail" size={20} />, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
     { icon: <LinkedInIcon size={20} />, label: 'LinkedIn', value: profile.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\//, ''), href: profile.linkedin, ext: true },
     profile.github && { icon: <GitHubIcon size={20} />, label: 'GitHub', value: profile.github.replace('https://', ''), href: profile.github, ext: true },
-    { icon: <Icon name="pin" size={20} />, label: 'Based in', value: profile.location },
   ].filter(Boolean)
 
   return (
@@ -57,7 +56,7 @@ export default function Hero() {
             View my work <Icon name="arrow" size={18} />
           </MagneticLink>
           <MagneticLink className="btn btn-ghost btn-lg" href={profile.resume} target="_blank" rel="noopener">
-            <Icon name="download" size={18} /> Résumé
+            <Icon name="download" size={18} /> Resume
           </MagneticLink>
         </motion.div>
       </div>
