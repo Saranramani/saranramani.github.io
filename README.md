@@ -13,7 +13,7 @@ Open http://localhost:5173
 
 ## Edit content
 
-Everything you'd want to change lives in **`src/data.js`**: profile, stats, project, achievements, skills.
+Everything you'd want to change lives in **`src/data.js`**: profile, stats, project, achievements, skills, **certifications**.
 Replace `public/resume.pdf` to update the résumé download.
 
 ## Deploy to GitHub Pages (free)
@@ -29,13 +29,15 @@ Your site: `https://<your-username>.github.io/` (or `https://<your-username>.git
 
 ```
 src/
-  data.js              ← all content
+  data.js              ← all content (incl. certifications)
   styles.css           ← theme (dark + light) and layout
   App.jsx
   components/
     Background.jsx     ← aurora, particle network, cursor spotlight
-    Nav.jsx            ← floating nav, theme toggle, mobile menu
-    Hero.jsx           ← headline + animated tech orbit
-    Sections.jsx       ← About, Work, Experience, Skills, Contact, Footer
+    Nav.jsx            ← name on the left, links on the right, theme toggle, mobile menu
+    Hero.jsx           ← landing: name, short note, contact details
+    Orbit.jsx          ← animated tech orbit (shown in Skills)
+    Sections.jsx       ← About, Experience, Work, Skills, Certifications, Contact, Footer
     TechIcon.jsx, Icons.jsx, ui.jsx
 ```
+

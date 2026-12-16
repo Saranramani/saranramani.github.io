@@ -16,10 +16,9 @@ export function Reveal({ children, delay = 0, y = 24, className, as = 'div' }) {
   )
 }
 
-export function SectionTitle({ eyebrow, title, sub }) {
+export function SectionTitle({ title, sub }) {
   return (
     <Reveal className="section-title">
-      <span className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</span>
       <h2>{title}</h2>
       {sub && <p className="section-sub">{sub}</p>}
     </Reveal>
@@ -41,19 +40,19 @@ export function GlowCard({ children, className = '', as: Tag = 'div', ...rest })
   )
 }
 
-export function CountUp({ to, prefix = '', suffix = '', duration = 1.6 }) {
+export function CountUp({ to, prefix = '', suffix = '', decimals = 0, duration = 1.6 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true })
   const [val, setVal] = useState(0)
   useEffect(() => {
     if (!inView) return
-    const c = animate(0, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setVal(Math.round(v)) })
+    const c = animate(0, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setVal(v) })
     return () => c.stop()
   }, [inView, to, duration])
   return (
     <span ref={ref}>
       {prefix}
-      {val}
+      {val.toFixed(decimals)}
       {suffix}
     </span>
   )

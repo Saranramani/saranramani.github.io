@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
-import { nav, profile } from '../data'
+import { nav as allNav, profile, certList } from '../data'
 import { Icon } from './Icons'
+
+const nav = allNav.filter((n) => n.id !== 'certifications' || certList.length)
 
 function useTheme() {
   const get = () =>
@@ -25,16 +27,58 @@ export default function Nav() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 })
 
+  const [showName, setShowName] = useState(false)
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll()
+    // 1) Which section is "current": the last one whose top passed a reading line; none while on the landing page.
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const y = window.scrollY
+      setScrolled(y > 20)
+      const line = innerHeight * 0.35
+      let cur = ''
+      for (const n of nav) {
+        const el = document.getElementById(n.id)
+        if (el && el.getBoundingClientRect().top <= line) cur = n.id
+      }
+      if (innerHeight + y >= document.documentElement.scrollHeight - 4) cur = nav[nav.length - 1].id // bottom of page
+      setActive(cur)
+      // back on the landing page: drop any leftover #section from the address bar
+      if (!cur && window.location.hash) {
+        try { history.replaceState(null, '', window.location.pathname + window.location.search) } catch (e) {}
+      }
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' }
-    )
-    nav.forEach((n) => { const el = document.getElementById(n.id); if (el) io.observe(el) })
-    return () => { window.removeEventListener('scroll', onScroll); io.disconnect() }
+    window.addEventListener('resize', onScroll)
+
+    // 2) Show the name in the nav only once the big name in the hero has scrolled out of view.
+    const h1 = document.querySelector('.hero h1')
+    const io = h1 ? new IntersectionObserver(([e]) => setShowName(!e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }) : null
+    if (h1) io.observe(h1)
+
+    // 3) In-page links scroll smoothly without writing "#section" into the URL.
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = e.target.closest && e.target.closest('a[href^="#"]')
+      if (!a) return
+      const id = a.getAttribute('href').slice(1)
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      if (!id || id === 'top') { e.preventDefault(); window.scrollTo({ top: 0, behavior }); return }
+      const el = document.getElementById(id)
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior, block: 'start' }) }
+    }
+    document.addEventListener('click', onClick)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      document.removeEventListener('click', onClick)
+      io && io.disconnect()
+    }
   }, [])
 
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
@@ -42,11 +86,11 @@ export default function Nav() {
   return (
     <>
       <motion.div className="progress" style={{ scaleX: progress }} />
-      <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${showName ? 'show-name' : ''}`}>
         <div className="nav-inner">
           <a href="#top" className="brand" onClick={() => setOpen(false)}>
             <span className="brand-mark">SR</span>
-            <span className="brand-name">{profile.shortName}<span className="grad-text">.</span></span>
+            <span className="brand-name">{profile.name.split(' ')[0]}<span className="grad-text">.</span></span>
           </a>
 
           <nav className="nav-links" aria-label="Main">
@@ -73,7 +117,6 @@ export default function Nav() {
                 </motion.span>
               </AnimatePresence>
             </button>
-            <a className="btn btn-primary btn-sm hide-mobile" href="#contact">Hire me</a>
             <button className="icon-btn show-mobile" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
               <Icon name={open ? 'close' : 'menu'} size={18} />
             </button>
