@@ -21,6 +21,15 @@ const badges = {
   rtl: { bg: '#e33332', fg: '#fff', t: 'TL' },
   git: { bg: '#f05032', fg: '#fff', t: 'git' },
   ocr: { bg: '#334155', fg: '#fff', t: 'OCR' },
+  ts: { bg: '#3178c6', fg: '#fff', t: 'TS' },
+  sql: { bg: '#475569', fg: '#fff', t: 'SQL' },
+  express: { bg: '#27272a', fg: '#fff', t: 'ex' },
+  tdd: { bg: '#15803d', fg: '#fff', t: 'TDD' },
+  opencv: { bg: '#0f766e', fg: '#fff', t: 'CV' },
+  claude: { bg: '#d97757', fg: '#fff', t: '✺' },
+  claudecode: { bg: '#c2410c', fg: '#fff', t: '>_' },
+  chatgpt: { bg: '#10a37f', fg: '#fff', t: 'GPT' },
+  ai: { bg: '#7c3aed', fg: '#fff', t: 'AI' },
   vista: { bg: '#0284c7', fg: '#fff', t: '3D' },
 }
 
