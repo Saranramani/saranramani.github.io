@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { profile, stats, project, job, achievements, skills, skillCategories, certList, certIssuer } from '../data'
+import { profile, stats, project, job, experience, projectWork, skills, skillCategories, certList, certIssuer } from '../data'
 import { Icon, LinkedInIcon, GitHubIcon } from './Icons'
 import TechIcon from './TechIcon'
 import Orbit from './Orbit'
@@ -103,7 +103,7 @@ export function Work() {
       <div className="container">
         <SectionTitle
           title={'Projects'}
-          sub="The production platform I build and maintain every day."
+          sub="The production platform I build and maintain, and what I did on it."
         />
         <Reveal>
           <GlowCard className="card project-card">
@@ -124,6 +124,14 @@ export function Work() {
             <div className="project-visual">
               <Architecture />
             </div>
+            <div className="project-work">
+              <h4>What I built on this project</h4>
+              <ul className="exp-list">
+                {projectWork.map((a) => (
+                  <li key={a.title}><b>{a.title}.</b> {a.text}</li>
+                ))}
+              </ul>
+            </div>
           </GlowCard>
         </Reveal>
 
@@ -143,15 +151,25 @@ export function Experience() {
             <div className="exp-head">
               <div>
                 <h3 className="exp-title">{job.role} <span>({job.alt})</span></h3>
-                <p className="exp-company">{job.company} · Chennai</p>
+                <p className="exp-company">
+                  {job.company} · Chennai
+                </p>
               </div>
               <span className="exp-date">{job.period.replace('—', '–')}</span>
             </div>
+
+            <p className="exp-summary">
+              Working on production web applications, contributing
+              across frontend and backend development, system
+              integrations and database operations. My role involves
+              building new capabilities, improving existing workflows
+              and ensuring reliable application performance.
+            </p>
+
             <ul className="exp-list">
-              {achievements.map((a) => (
-                <li key={a.title}><b>{a.title}.</b> {a.text}</li>
+              {experience.map((a) => (
+                <li key={a.title}>{a.text}</li>
               ))}
-              <li><b>Client work.</b> Handles US clients directly, from requirements to release.</li>
             </ul>
           </GlowCard>
         </Reveal>
@@ -159,6 +177,7 @@ export function Experience() {
     </section>
   )
 }
+
 
 /* ---------------- Skills ---------------- */
 export function Skills() {

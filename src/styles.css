@@ -510,3 +510,7 @@ a.cert-verify:hover { transform: translateY(-2px); background: color-mix(in srgb
 .exp-list li::marker { color: var(--c1); }
 .exp-list b { color: var(--text); font-weight: 600; }
 @media (max-width: 600px) { .exp-card { padding: 24px 20px; } }
+
+.project-work { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 28px; }
+.project-work h4 { font-family: var(--display); font-size: 18px; letter-spacing: -0.02em; }
+.project-work .exp-list { margin-top: 16px; }
